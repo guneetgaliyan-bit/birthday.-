@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday Preet Ji Noor</title>
+
+  <style>
+    body{
+      margin:0;
+      padding:0;
+      height:100vh;
+      overflow:hidden;
+      font-family:'Poppins',sans-serif;
+      background:linear-gradient(135deg,#ffc0cb,#ffd6e8);
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+    }
+
+    .start-count{
+      font-size:4rem;
+      color:white;
+      margin-bottom:20px;
+      text-shadow:0 0 20px #ff69b4,0 0 40px #ff69b4;
+      animation:glow 1.2s ease-in-out infinite alternate;
+    }
+
+    .container{
+      animation:zoomIn 2s ease forwards;
+    }
+
+    .wish{
+      font-size:1.2rem;
+      color:white;
+      margin-bottom:15px;
+      text-shadow:0 0 10px rgba(255,255,255,0.8);
+      opacity:0;
+      animation:fadeIn 2.5s ease forwards;
+      animation-delay:2.2s;
+    }
+
+    h1{
+      font-size:3rem;
+      color:white;
+      text-shadow:0 4px 15px rgba(0,0,0,0.25);
+      opacity:0;
+      animation:fadeIn 2.5s ease forwards;
+      animation-delay:2.8s;
+    }
+
+    .date{
+      margin-top:15px;
+      font-size:1.2rem;
+      color:white;
+      opacity:0;
+      animation:fadeIn 2.5s ease forwards;
+      animation-delay:3.2s;
+    }
+
+    .sparkle{
+      position:fixed;
+      top:-10px;
+      font-size:22px;
+      animation:fall linear infinite;
+    }
+
+    .balloon{
+      position:fixed;
+      bottom:-80px;
+      font-size:40px;
+      animation:floatUp linear infinite;
+      opacity:0.9;
+    }
+
+    @keyframes fadeIn{
+      from{opacity:0;transform:translateY(20px);}
+      to{opacity:1;transform:translateY(0);}
+    }
+
+    @keyframes zoomIn{
+      from{transform:scale(0.85);}
+      to{transform:scale(1);}
+    }
+
+    @keyframes glow{
+      from{text-shadow:0 0 6px #fff,0 0 12px #ff69b4;}
+      to{text-shadow:0 0 14px #fff,0 0 28px #ff69b4,0 0 40px #ff69b4;}
+    }
+
+    @keyframes fall{
+      0%{transform:translateY(-10px);opacity:1;}
+      100%{transform:translateY(110vh);opacity:0;}
+    }
+
+    @keyframes floatUp{
+      0%{transform:translateY(0);opacity:0;}
+      20%{opacity:1;}
+      100%{transform:translateY(-120vh);opacity:0;}
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="startCount" class="start-count"></div>
+
+  <div class="container">
+    <div class="wish">May your day be filled with love, laughter & beautiful memories 💖🎂</div>
+    <h1>🎂 Happy Birthday Preet Ji Noor ✨️</h1>
+    <div class="date">🎉 Have a wonderful day 🎉</div>
+  </div>
+
+  <!-- Music -->
+  <audio autoplay loop playsinline>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    // ✨🎉 Falling sparkles
+    function sparkle(){
+      const s=document.createElement('div');
+      s.className='sparkle';
+      s.innerHTML='✨🎉';
+      s.style.left=Math.random()*100+'vw';
+      s.style.animationDuration=Math.random()*3+3+'s';
+      document.body.appendChild(s);
+      setTimeout(()=>s.remove(),6000);
+    }
+    setInterval(sparkle,250);
+
+    // 🎈 Balloons
+    function balloon(){
+      const b=document.createElement('div');
+      b.className='balloon';
+      b.innerHTML='🎈';
+      b.style.left=Math.random()*100+'vw';
+      b.style.animationDuration=Math.random()*6+8+'s';
+      document.body.appendChild(b);
+      setTimeout(()=>b.remove(),14000);
+    }
+    setInterval(balloon,1200);
+
+    // 3️⃣ 2️⃣ 1️⃣ intro countdown
+    const startEl=document.getElementById("startCount");
+    let c=3;
+    const intro=setInterval(()=>{
+      if(c>0){
+        startEl.textContent=c;
+        c--;
+      }else{
+        startEl.textContent='🎉';
+        setTimeout(()=>startEl.style.display='none',800);
+        clearInterval(intro);
+      }
+    },1000);
+  </script>
+
+</body>
+</html>
